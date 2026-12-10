@@ -42,6 +42,9 @@ function love.update(dt)
     objects.bob.y = 300
     objects.bob.speedy = 0
   end
+  if objects.bob.y == 300 then
+    objects.bob.dashlife = 1
+  end
 
   if objects.bob.dashtime >= 1 then
     objects.bob.speed = objects.bob.speed + objects.bob.dashspeed
@@ -79,6 +82,9 @@ function love.update(dt)
     if objects.bob.delta == -1 then
       objects.bob.frame = 5
     end
+    if objects.bob.delta == 0 then
+      objects.bob.frame = 6
+    end
     objects.bob.speed = objects.bob.speed - objects.bob.dashspeed
     objects.bob.dashtime = objects.bob.dashtime-1;
   end;
@@ -90,8 +96,9 @@ end
 
 function love.keypressed(key)
   -- print(key)
-  if key == 'c' and objects.bob.dashtime == 0 then
+  if key == 'c' and objects.bob.dashtime == 0 and (objects.bob.y == 300 or objects.bob.dashlife == 1) then
     -- print('c')
+    objects.bob.dashlife = 0;
     objects.bob.dashtime = 15;
     -- objects.bob.speed = objects.bob.speed + 100
   end
@@ -99,11 +106,21 @@ function love.keypressed(key)
   if key == 'z' and objects.bob.speedy == 0 then
     -- print('z')
     objects.bob.speedy = objects.bob.speedy + 700;
-    objects.bob.frame = 6
+    -- objects.bob.frame = 6
   end;
 
 end
 
+function love.keyreleased(key)
+
+  if key == 'z' then
+    -- print('z')
+    if objects.bob.speedy > 0 then
+      objects.bob.speedy = 0
+    end
+  end;
+
+end
 
 function love.draw()
   -- love.graphics.draw(objects.suriken, x , y , 0, 4, 4)
